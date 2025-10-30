@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Control de Producción</title>
+    <style>
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            background-color: #250606;
+            padding: 15px;
+        }
+
+        .contenedor {
+            width: 70%;
+            margin: 30px auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .bajo { color: red; font-weight: bold; }
+        .aceptable { color: orange; font-weight: bold; }
+        .excelente { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Control de Producción</h1>
+
+    <script>
+        let nombre = prompt("Ingrese el nombre del operario:");
+        let producto = prompt("Ingrese el tipo de producto (A, B o C):").toUpperCase();
+        let costoUnitario;
+
+        switch (producto) {
+            case "A": costoUnitario = 5000; break;
+            case "B": costoUnitario = 7000; break;
+            case "C": costoUnitario = 10000; break;
+            default:
+                alert("Código inválido. Se asignará Componente A.");
+                producto = "A";
+                costoUnitario = 5000;
+        }
+
+        let produccion = [];
+        let continuar = true;
+        while (continuar) {
+            let piezas = parseInt(prompt("Ingrese la cantidad de piezas producidas hoy:"));
+            if (!isNaN(piezas) && piezas >= 0) produccion.push(piezas);
+            let respuesta = prompt("¿Desea registrar otro día? (si/no)").toLowerCase();
+            if (respuesta !== "si") continuar = false;
+        }
+
+        let totalPiezas = 0;
+        for (let i = 0; i < produccion.length; i++) {
+            totalPiezas += produccion[i];
+        }
+
+        let costoTotal = totalPiezas * costoUnitario;
+
+        let rendimiento = "";
+        let clase = "";
+        if (totalPiezas < 50) {
+            rendimiento = "Bajo rendimiento";
+            clase = "bajo";
+        } else if (totalPiezas <= 100) {
+            rendimiento = "Rendimiento aceptable";
+            clase = "aceptable";
+        } else {
+            rendimiento = "Rendimiento excelente";
+            clase = "excelente";
+        }
+
+        let filas = "";
+        for (let i = 0; i < produccion.length; i++) {
+            filas += "<tr><td>Día " + (i+1) + "</td><td>" + produccion[i] + "</td></tr>";
+        }
+
+        document.write(
+            "<div class='contenedor'>" +
+                "<h2>Resultados del Operario</h2>" +
+                "<p>El operario <strong>" + nombre + "</strong> fabricó el componente <strong>" + producto + "</strong>.</p>" +
+
+                "<table>" +
+                    "<tr><th>Costo unitario</th><td>$" + costoUnitario.toLocaleString() + "</td></tr>" +
+                    "<tr><th>Total de piezas</th><td>" + totalPiezas + "</td></tr>" +
+                    "<tr><th>Costo total de producción</th><td>$" + costoTotal.toLocaleString() + "</td></tr>" +
+                    "<tr><th>Rendimiento</th><td class='" + clase + "'>" + rendimiento + "</td></tr>" +
+                "</table>" +
+
+                "<h3>Producción por día</h3>" +
+                "<table>" +
+                    "<tr><th>Día</th><th>Piezas producidas</th></tr>" +
+                    filas +
+                "</table>" +
+            "</div>"
+        );
+    </script>
+</body>
+</html>
+
